@@ -1,0 +1,26 @@
+{
+  "name": "discord-codex-control-plane",
+  "version": "0.1.0",
+  "description": "Run Codex from Discord threads through the Codex app-server JSON-RPC interface.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/src/index.js",
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "smoke": "tsx scripts/smoke-codex-parser.ts",
+    "smoke:codex": "tsx scripts/smoke-codex-live.ts"
+  },
+  "dependencies": {
+    "discord.js": "^14.19.3",
+    "dotenv": "^16.4.7",
+    "nanoid": "^5.1.5",
+    "tsx": "^4.20.3",
+    "zod": "^3.25.64"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "typescript": "^5.8.3"
+  }
+}

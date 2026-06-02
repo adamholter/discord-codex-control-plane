@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Discord Codex Control Plane sketch</title>
+  <desc id="desc">Black and white sketch showing Discord messages opening Codex threads and streaming updates back.</desc>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <g stroke="#111111" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 54 C230 20, 405 32, 586 52"/>
+    <path d="M620 48 C770 26, 928 24, 1148 58"/>
+    <path d="M70 130 C88 82, 330 82, 354 126 L344 230 C332 266, 92 268, 74 228 Z"/>
+    <path d="M430 146 C452 96, 738 96, 770 146 L760 266 C742 298, 456 300, 434 262 Z"/>
+    <path d="M834 132 C860 86, 1110 90, 1134 132 L1124 248 C1112 286, 858 290, 840 250 Z"/>
+    <path d="M190 276 C230 312, 260 330, 316 342"/>
+    <path d="M596 306 C596 352, 596 368, 596 414"/>
+    <path d="M988 290 C926 340, 866 362, 794 374"/>
+    <path d="M246 278 l72 58"/>
+    <path d="M914 308 l-120 80"/>
+    <path d="M584 402 C450 430, 360 474, 322 542"/>
+    <path d="M612 404 C732 430, 836 470, 900 542"/>
+    <path d="M212 520 C232 480, 452 478, 482 518 L472 580 C458 606, 238 606, 218 578 Z"/>
+    <path d="M722 520 C742 478, 982 478, 1010 520 L1000 580 C986 608, 746 608, 728 578 Z"/>
+    <path d="M320 342 l-14 -10 l8 18"/>
+    <path d="M598 416 l-10 -20 l20 0"/>
+    <path d="M794 372 l-22 4 l16 14"/>
+    <path d="M484 520 l24 0 l-12 16"/>
+    <path d="M722 520 l-24 0 l12 16"/>
+  </g>
+  <g fill="#111111" font-family="'Comic Sans MS', 'Marker Felt', 'Chalkboard SE', cursive">
+    <text x="72" y="68" font-size="42" font-weight="700">Discord Codex Control Plane</text>
+    <text x="72" y="104" font-size="24">Run Codex from a Discord channel. Keep every task in its own thread.</text>
+
+    <text x="126" y="164" font-size="34" font-weight="700">1. Discord inbox</text>
+    <text x="110" y="205" font-size="24">Plain message in</text>
+    <text x="110" y="236" font-size="24">#agents starts work</text>
+
+    <text x="470" y="178" font-size="34" font-weight="700">2. Thread per task</text>
+    <text x="470" y="219" font-size="24">reply in thread =</text>
+    <text x="470" y="250" font-size="24">continue same Codex run</text>
+
+    <text x="880" y="166" font-size="34" font-weight="700">3. Codex app-server</text>
+    <text x="878" y="206" font-size="24">JSON-RPC over stdio</text>
+    <text x="878" y="238" font-size="24">structured events back out</text>
+
+    <text x="256" y="504" font-size="34" font-weight="700">Run summary</text>
+    <text x="248" y="544" font-size="24">final answer stays readable</text>
+    <text x="248" y="574" font-size="24">logs stay available on demand</text>
+
+    <text x="782" y="504" font-size="34" font-weight="700">Operator controls</text>
+    <text x="760" y="544" font-size="24">/runs /status /logs /stop</text>
+    <text x="760" y="574" font-size="24">without raw terminal spam</text>
+  </g>
+</svg>
