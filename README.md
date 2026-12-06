@@ -55,6 +55,7 @@ Not included:
    - `DISCORD_TOKEN`
    - `DISCORD_CLIENT_ID`
    - `DISCORD_GUILD_ID`
+   - `DISCORD_ALLOWED_USER_IDS` (required; comma-separated user IDs allowed to run agents)
 4. Install and build:
 
 ```sh

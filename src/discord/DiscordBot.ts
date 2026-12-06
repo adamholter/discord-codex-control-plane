@@ -91,6 +91,7 @@ export class DiscordBot {
 
   private async onMessage(message: Message): Promise<void> {
     if (message.author.bot || !message.guildId) return;
+    if (!this.isAllowed(message.author.id, message.guildId)) return;
     const content = message.content.trim();
     if (!content && message.attachments.size === 0) return;
 
@@ -128,6 +129,12 @@ export class DiscordBot {
     await this.renderer.initializeRunMessages(run);
     await this.runs.beginRun(run.id, this.stripBotMention(message, content));
     await message.react("🧵").catch(() => undefined);
+  }
+
+  // Agents run with full access, so only listed users (in the configured guild, if set) may drive them.
+  private isAllowed(userId: string, guildId: string): boolean {
+    if (this.config.DISCORD_GUILD_ID && guildId !== this.config.DISCORD_GUILD_ID) return false;
+    return this.config.DISCORD_ALLOWED_USER_IDS.has(userId);
   }
 
   private shouldStartRun(message: Message): boolean {
@@ -192,6 +199,10 @@ export class DiscordBot {
   private async handleSlashCommand(interaction: ChatInputCommandInteraction): Promise<void> {
     if (!interaction.guildId) {
       await interaction.reply({ content: "This control plane only runs inside a Discord server.", ephemeral: true });
+      return;
+    }
+    if (!this.isAllowed(interaction.user.id, interaction.guildId)) {
+      await interaction.reply({ content: "Not authorized.", ephemeral: true });
       return;
     }
 

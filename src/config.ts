@@ -6,6 +6,8 @@ const ConfigSchema = z.object({
   DISCORD_TOKEN: optionalNonEmptyString(),
   DISCORD_CLIENT_ID: optionalNonEmptyString(),
   DISCORD_GUILD_ID: optionalNonEmptyString(),
+  // Comma-separated Discord user IDs allowed to drive agents. Empty means nobody.
+  DISCORD_ALLOWED_USER_IDS: z.string().default(""),
   DEFAULT_AGENT: z.enum(["codex", "claude", "antigravity"]).default("codex"),
   DEFAULT_MACHINE: z.string().min(1).default("local"),
   DEFAULT_CWD: z.string().min(1).default("."),
@@ -18,12 +20,13 @@ const ConfigSchema = z.object({
   DATA_DIR: z.string().min(1).default("./data"),
 });
 
-export type AppConfig = z.infer<typeof ConfigSchema>;
+export type AppConfig = Omit<z.infer<typeof ConfigSchema>, "DISCORD_ALLOWED_USER_IDS"> & { DISCORD_ALLOWED_USER_IDS: Set<string> };
 
 export function loadConfig(): AppConfig {
   const parsed = ConfigSchema.parse(process.env);
   return {
     ...parsed,
+    DISCORD_ALLOWED_USER_IDS: new Set(parsed.DISCORD_ALLOWED_USER_IDS.split(",").map((id) => id.trim()).filter(Boolean)),
     DATA_DIR: path.resolve(parsed.DATA_DIR),
     DEFAULT_CWD: path.resolve(parsed.DEFAULT_CWD),
   };
